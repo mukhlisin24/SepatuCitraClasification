@@ -7,35 +7,37 @@
 
 ## 📊 Hasil Evaluasi Model YOLOv8 (Data Uji Independen)
 
-Pengujian dilakukan pada 26 citra uji independen (*test set*):
+Pengujian dilakukan pada 62 citra uji independen (*test set*):
 
 | Metrik Evaluasi | Nilai Performa | Keterangan |
 | :--- | :---: | :--- |
-| **Akurasi (Accuracy)** | **92.31%** | 24 dari 26 citra terklasifikasi dengan tepat |
-| **Presisi (Precision)** | **85.71%** | Tingkat ketepatan deteksi kelas target |
-| **Recall (Sensitivitas)**| **100.00%** | **Sempurna**: Seluruh 12 citra sandal rapi terdeteksi tepat tanpa kesalahan |
-| **F1-Score** | **92.31%** | Keseimbangan optimal antara presisi dan sensitivitas |
-| **Kecepatan Inferensi** | **~15.4 ms** | Ringan dan responsif dijalankan pada CPU standar |
+| **Akurasi (Accuracy)** | **96.77%** | 60 dari 62 citra terklasifikasi dengan tepat |
+| **Presisi (Precision)** | **96.77%** | Tingkat ketepatan deteksi kelas target |
+| **Recall (Sensitivitas)**| **96.77%** | Keseimbangan deteksi pada kedua kelas (30/31 Berantakan & 30/31 Rapi) |
+| **F1-Score** | **96.77%** | Keseimbangan optimal antara presisi dan sensitivitas |
+| **Kecepatan Inferensi** | **~2.8 ms** | Ringan dan responsif dijalankan pada CPU standar |
 
 ---
 
 ## 📂 Struktur Direktori Proyek
 
 ```text
-ProjectImageClasification/
-├── data/                             # Dataset Citra Asli
-│   ├── Berantakan/                   # 86 citra sandal berantakan
-│   └── Rapi/                         # 75 citra sandal rapi
+SepatuCitraClasification/
+├── data/                             # Dataset Citra Asli (403 citra)
+│   ├── Berantakan/                   # 201 citra sandal berantakan
+│   └── Rapi/                         # 202 citra sandal rapi
 ├── dataset_yolo/                     # Dataset Format YOLO (70:15:15)
-│   ├── train/ (Berantakan, Rapi)     # 112 citra latih
-│   ├── val/   (Berantakan, Rapi)     # 23 citra validasi
-│   └── test/  (Berantakan, Rapi)     # 26 citra uji
+│   ├── train/ (Berantakan, Rapi)     # 281 citra latih (140 Berantakan, 141 Rapi)
+│   ├── val/   (Berantakan, Rapi)     # 60 citra validasi (30 Berantakan, 30 Rapi)
+│   └── test/  (Berantakan, Rapi)     # 62 citra uji (31 Berantakan, 31 Rapi)
+├── hasil_ekstraksi/                  # Hasil Ekstraksi Fitur Klasik (403 baris)
+│   └── fitur_rgb_std.csv             # Fitur warna RGB, Laplacian, Canny, dan GLCM
 ├── models/                           # Bobot Model
-│   ├── best_yolo_sandal.pt           # Model terbaik YOLOv8 (Akurasi 92.31%)
+│   ├── best_yolo_sandal.pt           # Model terbaik YOLOv8 (Akurasi 96.77%)
 │   └── yolov8n-cls.pt                # Base pre-trained weights
 ├── code/                             # Notebook & Skrip
-│   ├── main.ipynb                    # Notebook Utama Pipeline YOLOv8
-│   ├── yolo.ipynb                    # Notebook Eksplorasi & Evaluasi YOLO
+│   ├── main.ipynb                    # Notebook Ekstraksi Fitur Klasik (RGB, Tepi, GLCM)
+│   ├── yolo.ipynb                    # Notebook Pipeline YOLOv8 (CRISP-DM)
 │   └── rename_gambar.py              # Utilitas standarisasi nama berkas
 ├── web/                              # Aplikasi Web "Citra Vision"
 │   ├── app.py                        # Server Flask REST API (/predict, /status)
@@ -53,13 +55,13 @@ ProjectImageClasification/
 ## 🚀 Panduan Menjalankan Sistem
 
 ### 1. Menjalankan Jupyter Notebook
-Buka file [`code/main.ipynb`](file:///D:/KULIAH/SEMESTER%205/psd/uas/ProjectImageClasification/code/main.ipynb) atau [`code/yolo.ipynb`](file:///D:/KULIAH/SEMESTER%205/psd/uas/ProjectImageClasification/code/yolo.ipynb) pada VS Code / Jupyter Lab dan jalankan seluruh sel untuk melihat alur kerja lengkap dari eksplorasi data, evaluasi model, hingga inferensi.
+Buka file [`code/main.ipynb`](file:///D:/KULIAH/SEMESTER%205/psd/uas/SepatuCitraClasification/code/main.ipynb) atau [`code/yolo.ipynb`](file:///D:/KULIAH/SEMESTER%205/psd/uas/SepatuCitraClasification/code/yolo.ipynb) pada VS Code / Jupyter Lab dan jalankan seluruh sel untuk melihat alur kerja lengkap dari eksplorasi data, evaluasi model, hingga inferensi.
 
 ### 2. Menjalankan Aplikasi Web "Citra Vision"
 
 1. Buka terminal pada folder `web`:
    ```bash
-   cd "D:\KULIAH\SEMESTER 5\psd\uas\ProjectImageClasification\web"
+   cd "D:\KULIAH\SEMESTER 5\psd\uas\SepatuCitraClasification\web"
    ```
 2. Jalankan server aplikasi:
    ```bash

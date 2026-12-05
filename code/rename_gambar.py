@@ -51,7 +51,7 @@ if __name__ == "__main__":
     BASE_DIR = Path(__file__).resolve().parent.parent
 
     # Lokasi folder dataset
-    DATA_DIR = BASE_DIR / "Data"
+    DATA_DIR = BASE_DIR / "data"
 
     # Daftar folder dataset
     folders = ["Berantakan", "Rapi"]
